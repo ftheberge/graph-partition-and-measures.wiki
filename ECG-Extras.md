@@ -37,7 +37,18 @@ Another use for the ECG weights is to obtain better layouts for community graphs
 
 ![Screenshot 2023-06-05 at 2 11 52 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/a43d53ba-ed22-4ef2-8904-9c648ef50e13)
 
+## Merging the two 
 
+Merging the two ideas above, we can improve the layout with the ECG edge scores, and plot nodes sizes proportional to their respective 'refusal scores':
 
+![Screenshot 2023-06-05 at 3 00 01 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/02e557c9-93cb-435b-b84e-8f61c6c51db9)
+
+## Another community-based re-weighting
+
+Another idea for re-weighting edges to improve layout given some clustering is to define $p(e)$ for edge $e = (u,v)$ to be the proportion of edges of node $u$ that link to the same community as node $v$'s community. We then set the weight for edge $e=(u,v)$ to be $p(u,v)$ for directed graph and to $(p(u,v)+p(v,u))/2$ for undirected graphs.
+
+With the Football graph, we get:
+
+![Screenshot 2023-06-05 at 3 20 26 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/4074ea1c-a487-482f-8b58-668444ea751d)
 
 
