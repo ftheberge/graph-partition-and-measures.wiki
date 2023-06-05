@@ -1,12 +1,12 @@
-# Adding refuse to cluster score in ECG
+# Adding 'refuse to cluster' scores in ECG
 
-ECG is a consensus clustering method and one of the output we get are edge scores that provide a measure of strength of community association. We can use those edge scores, we assign some **refusal to cluster** scores for each node.
+ECG is a consensus clustering method and one of the output we get are edge scores that provide a measure of strength of community association. We can use those edge scores to assign some **refusal to cluster** scores for each node.
 For each node $v$, let $N(v)$ be its set of neighbors, and $C(v)$ its community found with ECG.
 For each edge $e=(u,v)$, let $0 \le s(e) \le 1$ be its ECG edge score.
 We define two refusal to cluster scores for vertex $v$:
 
 * 'overall' score: $1 - \sum_{u \in N(v)} s((u,v)) / |N(v)|$
-* 'community'-based score: $\sum_{u \in N(v) ; C(u) \ne C(v)} s(e) / \sum_{u \in N(v)} s(e)$
+* 'community'-based score: $\sum_{u \in N(v) ; C(u) \ne C(v)} s((u,v)) / \sum_{u \in N(v)} s((u,v))$
 
 ## Test with US Football Graph
 
@@ -18,7 +18,10 @@ This is a nice, small graph for illustrating anomaly detection methods. The grap
 Here is the graph shown with `layout_fruchterman_reingold`:
 ![Screenshot 2023-06-05 at 1 48 48 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/29ebca38-780d-441a-91d5-401b6c8b2ed7)
 
-With the community-based score, we plot the results below. We see that most high score nodes are indeed outliers, and we see a 'bend' in the scores after the top-4. The ARI is also greatly improved when removing 'outliers'.
+With the community-based score, we plot the results below. 
+In the first plot, we vary the number of refusals, dropping the nodes with the top $k$ refusal scores for $0 \le k \le 25$.
+We see that most high score nodes are indeed outliers, and we see a 'bend' in the scores after the top-4 in the second plot. 
+The ARI is also greatly improved when removing those nodes.
 
 ![Screenshot 2023-06-05 at 2 04 09 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/1ee0279a-ef74-4b49-9889-375791eb2e3d)
 ![Screenshot 2023-06-05 at 2 04 51 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/b8223d4a-d1b3-49e4-8bdf-76dae445f8ae)
