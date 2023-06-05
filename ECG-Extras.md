@@ -51,4 +51,12 @@ With the Football graph, we get:
 
 ![Screenshot 2023-06-05 at 3 20 26 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/4074ea1c-a487-482f-8b58-668444ea751d)
 
+## A quick numerical comparison of layouts for community graphs
+
+Looking at the layouts remains a good way to compare, but a quick test we can run is to compute:
+* the sum of L2 distances between points linked by an edge but in **different** communities, and subtract
+* the sum of L2 distances between points linked by an edge and in **the same** community.
+
+Given the same clustering, different layouts can be compared, with high positive values being more desirable.
+For the three layouts shown above, we found values -98.06 for the first graph (no edge weights), 880.43 for the second (ECG weights) and 447.85 for the last (with weights $(p(u,v)+p(v,u))/2$). Thus both re-weighting schemes show improvements as also seen visually.
 
