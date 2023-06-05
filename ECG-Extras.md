@@ -60,3 +60,18 @@ Looking at the layouts remains a good way to compare, but a quick test we can ru
 Given the same clustering, different layouts can be compared, with high positive values being more desirable.
 For the three layouts shown above, we found values -98.06 for the first graph (no edge weights), 880.43 for the second (ECG weights) and 447.85 for the last (with weights $(p(u,v)+p(v,u))/2$). Thus both re-weighting schemes show improvements as also seen visually.
 
+## Tests with ABCD+o graph
+
+We now consider a benchmark ABCD+o graph with $n=1,000$ nodes including 50 outliers. The overall noise level is $\xi = 0.4$, so this graph is quite noisy. The other 950 nodes are part of 8 distinct communities.
+With a `layout_fruchterman_reingold` as is, we get (communities are color codes, outliers as triangles):
+
+<img width="833" alt="Screenshot 2023-06-05 at 5 30 51 PM" src="https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/4f780296-eee8-4f0e-8f4f-8b55b98fefda">
+
+while with ECG edge weights, we get:
+
+<img width="838" alt="Screenshot 2023-06-05 at 5 31 01 PM" src="https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/15d7763f-e591-422e-8f5c-f86cc98e5da2">
+
+
+
+
+
