@@ -5,6 +5,36 @@ For each node $v$, let $N(v)$ be its set of neighbors, and $C(v)$ its community 
 For each edge $e=(u,v)$, let $0 \le s(e) \le 1$ be its ECG edge score.
 We define two refusal to cluster scores for vertex $v$:
 
-* 'overall' score: $1 - \frac{\sum_{u \in N(v)} s((u,v))}{|N(v)|}$
-* $1 - \sum_{u \in N(v)} s((u,v)) / |N(v)|$
-* 'community'-based score: $\frac{\sum_{u \in N(v) ; C(u) \ne C(v)} s(e)}{\sum_{u \in N(v)} s(e)}$
+* 'overall' score: $1 - \sum_{u \in N(v)} s((u,v)) / |N(v)|$
+* 'community'-based score: $\sum_{u \in N(v) ; C(u) \ne C(v)} s(e) / \sum_{u \in N(v)} s(e)$
+
+## Test with US Football Graph
+
+This is a nice, small graph for illustrating anomaly detection methods. The graph consists of 115 US college football teams (nodes) playing games (edges). Teams are part of 12 conferences (the 'communities'), and 14 teams out of 115 appear as 'anomalies' as can be seen below, namely:
+* 5 teams in #5 conference play teams in other conferences (green triangles in plot below)
+* 7 teams in #10 conference are broken in 2 clumps (pink triangles in plot below)
+* 2 teams from #11 conference play mainly with #10 conference (red triangles below)
+
+Here is the graph shown with `layout_fruchterman_reingold`:
+![Screenshot 2023-06-05 at 1 48 48 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/29ebca38-780d-441a-91d5-401b6c8b2ed7)
+
+With the community-based score, we plot the results below. We see that most high score nodes are indeed outliers, and we see a 'bend' in the scores after the top-4. The ARI is also greatly improved when removing 'outliers'.
+
+![Screenshot 2023-06-05 at 2 04 09 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/1ee0279a-ef74-4b49-9889-375791eb2e3d)
+![Screenshot 2023-06-05 at 2 04 51 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/b8223d4a-d1b3-49e4-8bdf-76dae445f8ae)
+
+With the 'overall' score, all 14 outliers are found as the top-17 scoring nodes, and the 'bend' in the scores happens later, after about 12 high scoring nodes. The ARI is again greatly improved.
+
+![Screenshot 2023-06-05 at 2 07 22 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/53e95e74-e4d9-4be5-ad42-f0e479488391)
+![Screenshot 2023-06-05 at 2 07 37 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/4dc5a797-61c2-4739-b9b5-6321714e2ec6)
+
+# ECG weights to improve layouts
+
+Another use for the ECG weights is to obtain better layouts for community graphs. Looking at the same Football graph as above, we plot using the same layout (`layout_fruchterman_reingold`), but this time using the ECG-derived edge scores as weights. We see tighter communities and the outliers are better separated.
+
+![Screenshot 2023-06-05 at 2 11 52 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/a43d53ba-ed22-4ef2-8904-9c648ef50e13)
+
+
+
+
+
