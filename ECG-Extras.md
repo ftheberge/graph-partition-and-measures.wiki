@@ -26,7 +26,7 @@ The ARI is also greatly improved when removing those nodes.
 ![Screenshot 2023-06-05 at 2 04 09 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/1ee0279a-ef74-4b49-9889-375791eb2e3d)
 ![Screenshot 2023-06-05 at 2 04 51 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/b8223d4a-d1b3-49e4-8bdf-76dae445f8ae)
 
-With the 'overall' score, all 14 outliers are found as the top-17 scoring nodes, and the 'bend' in the scores happens later, after about 12 high scoring nodes. The ARI is again greatly improved.
+With the 'overall' score, all 14 outliers are found as part of the top-17 scoring nodes, and the 'bend' in the scores happens later, after about 12 high scoring nodes. The ARI is again greatly improved.
 
 ![Screenshot 2023-06-05 at 2 07 22 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/53e95e74-e4d9-4be5-ad42-f0e479488391)
 ![Screenshot 2023-06-05 at 2 07 37 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/4dc5a797-61c2-4739-b9b5-6321714e2ec6)
