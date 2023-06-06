@@ -71,6 +71,11 @@ while with ECG edge weights, we get:
 
 <img width="838" alt="Screenshot 2023-06-05 at 5 31 01 PM" src="https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/15d7763f-e591-422e-8f5c-f86cc98e5da2">
 
+And below are the same plots this time with $\xi = 0.5$.
+
+<img width="834" alt="Screenshot 2023-06-06 at 7 39 24 AM" src="https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/78364d3f-39f0-4207-90c4-7993accf2302">
+
+<img width="818" alt="Screenshot 2023-06-06 at 7 39 33 AM" src="https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/b2c4124b-9298-4630-a7f0-98271260efe9">
 
 
 
