@@ -51,16 +51,7 @@ With the Football graph, we get:
 
 ![Screenshot 2023-06-05 at 3 20 26 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/4074ea1c-a487-482f-8b58-668444ea751d)
 
-## A quick numerical comparison of layouts for community graphs
-
-Looking at the layouts remains a good way to compare, but a quick test we can run is to compute:
-* the sum of L2 distances between points linked by an edge but in **different** communities, and subtract
-* the sum of L2 distances between points linked by an edge and in **the same** community.
-
-Given the same clustering, different layouts can be compared, with high positive values being more desirable.
-For the three layouts shown above, we found values -98.06 for the first graph (no edge weights), 880.43 for the second (ECG weights) and 447.85 for the last (with weights $(p(u,v)+p(v,u))/2$). Thus both re-weighting schemes show improvements as also seen visually.
-
-## Tests with ABCD+o graph
+## Layout tests with ABCD+o graph
 
 We now consider a benchmark ABCD+o graph with $n=1,000$ nodes including 50 outliers. The overall noise level is $\xi = 0.4$, so this graph is quite noisy. The other 950 nodes are part of 8 distinct communities.
 With a `layout_fruchterman_reingold` as is, we get (communities are color codes, outliers as triangles):
@@ -73,10 +64,15 @@ while with ECG edge weights, we get:
 
 And below are the same plots this time with $\xi = 0.5$.
 
-<img width="834" alt="Screenshot 2023-06-06 at 7 39 24 AM" src="https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/78364d3f-39f0-4207-90c4-7993accf2302">
+![Screenshot 2023-07-21 at 2 56 02 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/b67f2915-ee71-4c77-bc43-4343ff0edd8d)
 
-<img width="818" alt="Screenshot 2023-06-06 at 7 39 33 AM" src="https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/b2c4124b-9298-4630-a7f0-98271260efe9">
+![Screenshot 2023-07-21 at 2 55 37 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/ca3fee42-bee9-445e-8cca-1aa92ac7301b)
 
+## Community Strength Index (CSI)
 
+Details for this index can be found 
+This measure was proposed in: [here](https://link.springer.com/chapter/10.1007/978-3-030-05411-3_19).
+In a nutshell, it measures how close ECG edge weights are to a bi-modal distributions with weights at values 0 and 1 using a **point-mass Wasserstein distance**. Values close to 1 are indicative of strong communities.
 
+For the ABCD-o graphs, we usually see a decreasing trend for the CSI as we increase the noise parameter. See the notebook **ECG_extras** in this repository for an example.
 
