@@ -58,7 +58,7 @@ With a `layout_fruchterman_reingold` as is, we get (communities are color codes,
 
 <img width="833" alt="Screenshot 2023-06-05 at 5 30 51 PM" src="https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/4f780296-eee8-4f0e-8f4f-8b55b98fefda">
 
-while with ECG edge weights, we get:
+while with ECG edge weights, we get a better layout showing community separation and outlier nodes:
 
 <img width="838" alt="Screenshot 2023-06-05 at 5 31 01 PM" src="https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/15d7763f-e591-422e-8f5c-f86cc98e5da2">
 
@@ -68,7 +68,7 @@ And below are the same plots this time with $\xi = 0.5$.
 
 ![Screenshot 2023-07-21 at 2 55 37 PM](https://github.com/ftheberge/graph-partition-and-measures/assets/42616140/ca3fee42-bee9-445e-8cca-1aa92ac7301b)
 
-## Community Strength Index (CSI)
+# Community Strength Index (CSI)
 
 Details for this index can be found 
 This measure was proposed in: [here](https://link.springer.com/chapter/10.1007/978-3-030-05411-3_19).
