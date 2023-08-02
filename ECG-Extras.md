@@ -70,7 +70,7 @@ And below are the same plots this time with $\xi = 0.5$.
 
 # Community Strength Index (CSI)
 
-This measure was proposed in: [here](https://link.springer.com/chapter/10.1007/978-3-030-05411-3_19).
+This measure was proposed in [this paper](https://appliednetsci.springeropen.com/articles/10.1007/s41109-019-0162-z).
 In a nutshell, it measures how close ECG edge weights are to a bi-modal distributions with weights at values 0 and 1 using a **point-mass Wasserstein distance**. Values close to 1 are indicative of strong communities.
 
 For the ABCD-o graphs, we usually see a decreasing trend for the CSI as we increase the noise parameter. See the notebook **ECG_extras** in this repository for an example.
