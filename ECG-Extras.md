@@ -70,7 +70,6 @@ And below are the same plots this time with $\xi = 0.5$.
 
 # Community Strength Index (CSI)
 
-Details for this index can be found 
 This measure was proposed in: [here](https://link.springer.com/chapter/10.1007/978-3-030-05411-3_19).
 In a nutshell, it measures how close ECG edge weights are to a bi-modal distributions with weights at values 0 and 1 using a **point-mass Wasserstein distance**. Values close to 1 are indicative of strong communities.
 
